@@ -40,6 +40,21 @@
 
 **执行与预算管控委托**：模型选择、前置确认细则、预算/余额管理由所在环境的生图 skill 或工具负责（如有）——Red Skill 平台用户可直接使用平台内的生图类 Skill；没有生图能力的环境，手动遵守总纪律 2 的三项确认即可。本流程不依赖任何具体生图工具。
 
+**若环境装有 [image-forge](https://github.com/x-rush/image-forge)（推荐搭配）**，按以下方式落实"确认后才花钱"：
+
+```bash
+# 1) 预算先看（不花钱）
+node <skill>/scripts/budget.mjs --check
+# 2) 组装+估价预检（--dry-run 不需要 key、不会提交）
+node <skill>/scripts/gen-image.mjs --model grok2 --prompt "<五层 prompt>" --size 1536x1024 --dry-run
+# 3) 确认通过后再真出一张
+node <skill>/scripts/gen-image.mjs --model grok2 --prompt "<五层 prompt>" --size 1536x1024 --out concept.png
+# 4) 交付前看一眼（图路径≠交付）
+```
+
+- 通道选择：草稿/概念图优先便宜档（image-forge `reference/channels.md` 有价格对照）；精修类再用 `nb21@fal`。
+- 估价值随模型/分辨率/质量变化（部分模型按 token 计费，registry 会标"价格待校准"）——**以 `--dry-run` 输出和控制台账单为准**，不要把本文件的"每张几美分"当报价。
+
 ## 成本直觉
 
 | 步骤 | 成本 | 何时花 |

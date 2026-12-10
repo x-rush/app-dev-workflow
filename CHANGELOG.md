@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.6 — 2026-12
+
+- 生图步骤与引擎对齐：说明装了 [image-forge](https://github.com/x-rush/image-forge) 时如何落实"确认后才花钱"——`budget.mjs --check` → `gen-image.mjs --dry-run`（无需 key、不提交）→ 真出图。
+- `references/prototype.md` 增加可直接复制的四步命令与"估价值以 dry-run/控制台为准"的口径（旧文"每张几美分"不再当报价）。
+- 新增 `.github/workflows/check.yml`：无密钥校验（SKILL frontmatter / 结构模板 / 文档可执行性）。
+
 ## 0.2.5 — 2026-10-09
 
 参考实现改为用户自沉淀机制：
